@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ code }} · 伴学喵</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-error">
+
+    <div class="scene" aria-hidden="true">
+        <div class="scene-bloom bloom-a"></div>
+        <div class="scene-bloom bloom-b"></div>
+        <div class="scene-grain"></div>
+        <div class="scene-waves">{% include "partials/waves.svg" %}</div>
+        <div class="motes"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="scene-cat">
+            <img class="cat-hero" src="{{ url_for('static', filename='img/cat_asking.png') }}"
+                 alt="" aria-hidden="true">
+        </div>
+    </div>
+
+    <div class="error-wrap">
+        <div class="error-card">
+            <div class="error-code">{{ code }}</div>
+            <h1>{{ message }}</h1>
+            <p class="muted">小舟轻轻晃了一下，回到水面上就好。</p>
+            <a class="btn btn-primary" href="{{ url_for('pages.index') }}">回到课堂</a>
+        </div>
+    </div>
+</body>
+</html>

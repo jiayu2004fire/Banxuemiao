@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}伴学喵 · 小学英语小课堂{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- 背景场景：天空、水彩晕染、纸纹、水波、光点、打盹的伴学喵 -->
+    <div class="scene" aria-hidden="true">
+        <div class="scene-bloom bloom-a"></div>
+        <div class="scene-bloom bloom-b"></div>
+        <div class="scene-bloom bloom-c"></div>
+        <div class="scene-grain"></div>
+
+        <div class="scene-waves">{% include "partials/waves.svg" %}</div>
+
+        <div class="motes"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="scene-cat">
+            {% block cat_art %}
+            <img class="cat-hero" src="{{ url_for('static', filename='img/cat_reading.png') }}"
+                 alt="" aria-hidden="true">
+            {% endblock %}
+        </div>
+    </div>
+
+    {% block header %}
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('pages.index') }}">
+            <span class="brand-mark">{% include "partials/cat_face.svg" %}</span>
+            <span class="brand-text">
+                <span class="brand-title">伴学喵</span>
+                <span class="brand-sub">学海泛舟 · 小学英语</span>
+            </span>
+        </a>
+
+        {% if user %}
+        <nav class="nav">
+            <a href="{{ url_for('pages.index') }}">课堂</a>
+            <a href="{{ url_for('pages.history') }}">学习记录</a>
+            <span class="nav-user">{{ user.nickname }}</span>
+            <a class="nav-logout" href="{{ url_for('auth.logout') }}">退出</a>
+        </nav>
+        {% endif %}
+    </header>
+    {% endblock %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-area">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    {% block footer %}
+    <footer class="footer">学海无涯，喵陪你慢慢划</footer>
+    {% endblock %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

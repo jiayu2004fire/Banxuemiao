@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}注册 · 伴学喵{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block header %}
+<header class="topbar topbar-slim">
+    <a class="brand" href="{{ url_for('auth.login') }}">
+        <span class="brand-mark">{% include "partials/cat_face.svg" %}</span>
+        <span class="brand-text">
+            <span class="brand-title">伴学喵</span>
+            <span class="brand-sub">学海泛舟 · 小学英语</span>
+        </span>
+    </a>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+
+    <section class="auth-aside">
+        <p class="eyebrow">First Time Here</p>
+        <h1 class="auth-title">
+            先告诉喵，<br>
+            你正在<em>几年级</em><br>
+            的航道上
+        </h1>
+        <p class="auth-desc">
+            填好年级和英语水平，讲解的深浅会跟着你走——
+            不会太难，也不会太幼稚。
+        </p>
+        <ul class="auth-points">
+            <li>一个手机号一个账号，密码加密保存</li>
+            <li>老师会按你的年级调整说法</li>
+            <li>年级和水平随时可以改</li>
+        </ul>
+        <div class="auth-art boat-float">{% include "partials/boat_scene.svg" %}</div>
+    </section>
+
+    <section class="auth-card">
+        <h2>注册</h2>
+        <p class="muted">一分钟，认识一下就好</p>
+
+        <form method="POST" action="{{ url_for('auth.register') }}" id="register-form">
+            <label class="field">
+                <span>手机号码</span>
+                <input type="text" name="phone" value="{{ form.phone }}" maxlength="11"
+                       placeholder="请输入 11 位手机号" autocomplete="username" required>
+            </label>
+
+            <div class="field-row">
+                <label class="field">
+                    <span>昵称（可不填）</span>
+                    <input type="text" name="nickname" value="{{ form.nickname }}"
+                           maxlength="20" placeholder="例如 小雨">
+                </label>
+
+                <label class="field">
+                    <span>年级</span>
+                    <select name="grade">
+                        {% for grade in grade_options %}
+                        <option value="{{ grade }}" {% if form.grade == grade %}selected{% endif %}>
+                            {{ grade }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <label class="field">
+                <span>英语水平</span>
+                <select name="english_level">
+                    {% for level in level_options %}
+                    <option value="{{ level }}" {% if form.english_level == level %}selected{% endif %}>
+                        {{ level }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="field">
+                <span>密码</span>
+                <input type="password" name="password" minlength="8" maxlength="128"
+                       placeholder="8 至 128 位" autocomplete="new-password" required>
+            </label>
+
+            <label class="field">
+                <span>确认密码</span>
+                <input type="password" name="confirm_password" minlength="8" maxlength="128"
+                       placeholder="再输入一次密码" autocomplete="new-password" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block">注册，登船</button>
+        </form>
+
+        <p class="auth-switch">
+            已经有账号？<a href="{{ url_for('auth.login') }}">直接登录</a>
+        </p>
+    </section>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

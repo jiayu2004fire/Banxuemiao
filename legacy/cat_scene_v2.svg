@@ -1,0 +1,255 @@
+<svg class="art art-cat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="趴在水面上的布偶猫">
+    <defs>
+        <linearGradient id="furBody" x1="0.3" y1="0" x2="0.45" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.5" stop-color="#f6fbfe"/>
+            <stop offset="0.85" stop-color="#e9f3fa"/>
+            <stop offset="1" stop-color="#d6e7f3"/>
+        </linearGradient>
+        <linearGradient id="furHead" x1="0.28" y1="0" x2="0.52" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.62" stop-color="#f8fcff"/>
+            <stop offset="1" stop-color="#e4f0f9"/>
+        </linearGradient>
+        <linearGradient id="furPaw" x1="0.3" y1="0" x2="0.3" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#dcebf6"/>
+        </linearGradient>
+        <linearGradient id="tailCoat" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7fb2d2"/>
+            <stop offset="0.22" stop-color="#9dc5df"/>
+            <stop offset="0.5" stop-color="#c9e0ef"/>
+            <stop offset="0.78" stop-color="#f2f9fd"/>
+            <stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+        <linearGradient id="bodyShade" x1="0.35" y1="0" x2="0.7" y2="1">
+            <stop offset="0" stop-color="#a9c9df" stop-opacity="0"/>
+            <stop offset="0.6" stop-color="#a9c9df" stop-opacity="0.22"/>
+            <stop offset="1" stop-color="#93b9d4" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="waterFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e7f5fe" stop-opacity="0"/>
+            <stop offset="0.4" stop-color="#e2f2fc" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="#c6e1f3" stop-opacity="0.78"/>
+        </linearGradient>
+        <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#6d9cbe" stop-opacity="0.34"/>
+            <stop offset="0.6" stop-color="#6d9cbe" stop-opacity="0.12"/>
+            <stop offset="1" stop-color="#6d9cbe" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f8bfb3" stop-opacity="0.85"/>
+            <stop offset="1" stop-color="#f8bfb3" stop-opacity="0"/>
+        </radialGradient>
+
+        <filter id="soft" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="edge" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="3.2"/>
+        </filter>
+        <filter id="softEdge" x="-12%" y="-12%" width="124%" height="124%">
+            <feGaussianBlur stdDeviation="2.2"/>
+        </filter>
+        <filter id="blurSm" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.3"/>
+        </filter>
+
+        <path id="bodyShape"
+              d="M252,300
+                 C 246,254 258,214 284,188
+                 C 314,158 356,142 404,144
+                 C 462,146 508,180 524,228
+                 C 536,262 524,290 496,298
+                 C 464,306 420,304 380,304
+                 C 336,304 296,304 268,301
+                 C 258,300 252,300 252,300 Z"/>
+        <clipPath id="bodyClip"><use href="#bodyShape"/></clipPath>
+
+        <path id="headShape"
+              d="M84,212 C 80,162 110,122 166,120 C 224,118 254,158 252,206
+                 C 250,256 214,286 166,286 C 114,286 88,258 84,212 Z"/>
+        <clipPath id="headClip"><use href="#headShape"/></clipPath>
+    </defs>
+
+    <!-- ================= 水面 ================= -->
+    <g class="cat-water">
+        <rect x="0" y="255" width="560" height="145" fill="url(#waterFade)"/>
+        <ellipse cx="262" cy="318" rx="246" ry="54" fill="#ffffff" opacity="0.16" filter="url(#soft)"/>
+
+        <g fill="none" stroke="#a3cbe2" stroke-width="2">
+            <ellipse class="rip rip-outer" cx="238" cy="308" rx="190" ry="18" opacity="0.4"/>
+            <ellipse class="rip rip-mid" cx="238" cy="310" rx="142" ry="13" opacity="0.3"/>
+            <ellipse class="rip rip-inner" cx="238" cy="312" rx="96" ry="9" opacity="0.22"/>
+        </g>
+        <g fill="none" stroke="#aad1e7" stroke-width="1.6" opacity="0.45">
+            <ellipse cx="118" cy="302" rx="32" ry="6.5"/>
+            <ellipse cx="352" cy="304" rx="38" ry="7.5"/>
+        </g>
+        <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.55">
+            <path d="M44,342 C 116,332 182,350 252,344" stroke-width="2.6"/>
+            <path d="M328,366 C 394,358 460,372 526,362" stroke-width="2"/>
+            <path d="M72,374 C 134,366 192,378 242,372" stroke-width="1.6" opacity="0.65"/>
+        </g>
+    </g>
+
+    <ellipse cx="300" cy="304" rx="224" ry="42" fill="url(#shadow)"/>
+
+    <!-- ================= 身体 ================= -->
+    <g class="cat-body">
+        <use href="#bodyShape" fill="url(#furBody)" filter="url(#softEdge)"/>
+
+        <g clip-path="url(#bodyClip)">
+            <path d="M300,140 C 416,124 512,172 528,240 C 536,282 508,306 462,312
+                     C 414,318 340,314 300,300 Z"
+                  fill="url(#bodyShade)" opacity="0.55" filter="url(#soft)"/>
+            <ellipse cx="398" cy="162" rx="100" ry="32" fill="#aacde3" opacity="0.3" filter="url(#soft)"/>
+            <ellipse cx="298" cy="172" rx="54" ry="34" fill="#ffffff" opacity="0.28" filter="url(#soft)"/>
+        </g>
+
+        <!-- 毛流笔触 -->
+        <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.45">
+            <path d="M316,180 C 334,168 350,164 366,166"/>
+            <path d="M352,200 C 372,188 392,184 410,186"/>
+            <path d="M392,222 C 412,212 432,210 448,214"/>
+            <path d="M326,236 C 346,226 366,224 384,228"/>
+        </g>
+        <g fill="none" stroke="#b9d4e6" stroke-width="2" stroke-linecap="round" opacity="0.35">
+            <path d="M340,262 C 362,254 384,254 402,258"/>
+            <path d="M398,278 C 422,272 444,272 460,276"/>
+        </g>
+    </g>
+
+    <!-- ================= 尾巴 ================= -->
+    <g class="cat-tail">
+        <path d="M500,266 C 538,292 526,326 484,333 C 446,340 404,336 372,324"
+              fill="none" stroke="url(#tailCoat)" stroke-width="37" stroke-linecap="round"/>
+        <path d="M498,256 C 532,278 522,308 486,318"
+              fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.38" filter="url(#blurSm)"/>
+        <ellipse cx="376" cy="331" rx="46" ry="8" fill="none" stroke="#8ab9d6" stroke-width="1.8" opacity="0.5"/>
+    </g>
+
+    <!-- ================= 前爪 ================= -->
+    <g class="cat-paws">
+        <ellipse cx="146" cy="298" rx="48" ry="26" fill="#9dc0d8" opacity="0.22" filter="url(#edge)"/>
+        <ellipse cx="214" cy="302" rx="44" ry="24" fill="#9dc0d8" opacity="0.2" filter="url(#edge)"/>
+        <ellipse cx="140" cy="292" rx="45" ry="25" fill="url(#furPaw)" transform="rotate(-7 140 292)" filter="url(#softEdge)"/>
+        <ellipse cx="212" cy="298" rx="42" ry="23" fill="url(#furPaw)" transform="rotate(5 212 298)" filter="url(#softEdge)"/>
+        <g fill="none" stroke="#b9d3e5" stroke-width="2" stroke-linecap="round" opacity="0.7">
+            <path d="M130,301 C 129,295 129,292 129,289"/>
+            <path d="M143,304 C 143,298 143,295 143,292"/>
+            <path d="M156,301 C 157,295 157,292 158,289"/>
+            <path d="M202,307 C 201,301 201,298 201,295"/>
+            <path d="M215,309 C 215,303 215,300 216,297"/>
+            <path d="M227,306 C 228,300 228,297 229,294"/>
+        </g>
+    </g>
+
+    <!-- ================= 头 ================= -->
+    <g class="cat-head">
+        <!-- 耳朵 -->
+        <path d="M106,156 C 96,136 92,112 98,96 C 110,104 130,114 152,126 C 158,130 160,132 160,134 Z" fill="url(#furHead)" filter="url(#softEdge)"/>
+        <path d="M178,132 C 186,128 196,121 206,113 C 220,103 232,97 240,96 C 246,114 244,138 232,156 Z" fill="url(#furHead)" filter="url(#softEdge)"/>
+        <path d="M113,145 C 106,131 104,116 107,105 C 116,111 128,118 140,124 C 145,126 148,128 148,129 Z" fill="#f2b2ac" opacity="0.9"/>
+        <path d="M187,130 C 195,124 204,117 213,110 C 221,104 227,101 231,100 C 233,111 231,126 224,139 Z" fill="#f2b2ac" opacity="0.9"/>
+        <g filter="url(#edge)" opacity="0.35">
+            <path d="M98,96 C 108,105 124,115 140,124 C 124,115 106,105 98,96 Z" fill="#a4c7dd"/>
+            <path d="M240,96 C 236,110 230,126 222,140 C 231,126 238,110 240,96 Z" fill="#a4c7dd"/>
+        </g>
+
+        <use href="#headShape" fill="url(#furHead)" filter="url(#softEdge)"/>
+
+        <g clip-path="url(#headClip)">
+            <ellipse cx="166" cy="152" rx="76" ry="40" fill="#a7cbe2" opacity="0.5" filter="url(#soft)"/>
+            <ellipse cx="120" cy="188" rx="34" ry="34" fill="#bcd7e9" opacity="0.45" filter="url(#soft)"/>
+            <ellipse cx="244" cy="216" rx="34" ry="60" fill="#adcde1" opacity="0.18" filter="url(#soft)"/>
+            <ellipse cx="150" cy="196" rx="58" ry="52" fill="#ffffff" opacity="0.8" filter="url(#soft)"/>
+            <ellipse cx="166" cy="288" rx="70" ry="18" fill="#a6c8de" opacity="0.3" filter="url(#edge)"/>
+        </g>
+
+        <!-- 脸颊的绒毛 -->
+        <g fill="#ffffff" opacity="0.95" filter="url(#softEdge)">
+            <path d="M86,214 C 74,220 72,232 84,236 C 74,242 76,254 90,256 C 82,262 86,272 98,272 Z"/>
+            <path d="M250,212 C 264,218 266,230 254,234 C 266,240 264,252 250,254 C 258,260 254,270 242,270 Z"/>
+        </g>
+
+        <!-- 额头毛流 -->
+        <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.5" filter="url(#blurSm)">
+            <path d="M136,138 C 148,148 157,160 161,174"/>
+            <path d="M188,134 C 177,146 171,160 169,174"/>
+            <path d="M162,132 C 162,146 163,160 164,172"/>
+        </g>
+
+        <!-- 眼窝阴影 -->
+        <g filter="url(#edge)" fill="#c4dbec" opacity="0.42">
+            <ellipse cx="124" cy="200" rx="27" ry="15"/>
+            <ellipse cx="212" cy="198" rx="25" ry="14"/>
+        </g>
+
+        <!-- 闭眼 -->
+        <path class="cat-eye" d="M105,212 C 114,200 127,198 138,206" fill="none"
+              stroke="#3d5b76" stroke-width="5.2" stroke-linecap="round"/>
+        <path class="cat-eye" d="M201,206 C 212,198 225,200 234,212" fill="none"
+              stroke="#3d5b76" stroke-width="5.2" stroke-linecap="round"/>
+
+        <!-- 腮红 -->
+        <ellipse cx="110" cy="238" rx="29" ry="19" fill="url(#cheek)"/>
+        <ellipse cx="230" cy="236" rx="27" ry="18" fill="url(#cheek)"/>
+
+        <!-- 口鼻 -->
+        <g class="cat-muzzle">
+            <ellipse cx="152" cy="252" rx="23" ry="17" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="184" cy="252" rx="23" ry="17" fill="#ffffff" opacity="0.85"/>
+            <path d="M157,242 C 163,237 173,237 179,242 C 176,250 171,253 168,253 C 165,253 160,250 157,242 Z"
+                  fill="#eb9582"/>
+            <path d="M168,253 C 164,260 158,261 152,258" fill="none" stroke="#657e8c"
+                  stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+            <path d="M168,253 C 172,260 178,261 184,258" fill="none" stroke="#657e8c"
+                  stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+            <path d="M168,253 C 168,256 168,258 168,260" fill="none" stroke="#657e8c"
+                  stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        </g>
+
+        <!-- 胡须 -->
+        <g fill="none" stroke="#a9c3d5" stroke-width="2" stroke-linecap="round" opacity="0.7">
+            <path d="M94,242 C 72,238 52,236 36,236"/>
+            <path d="M94,252 C 70,252 50,254 34,256"/>
+            <path d="M96,262 C 74,266 58,270 44,276"/>
+            <path d="M242,240 C 264,236 284,234 300,234"/>
+            <path d="M242,250 C 266,250 286,252 302,254"/>
+            <path d="M240,260 C 262,264 278,268 292,274"/>
+        </g>
+    </g>
+
+    <!-- ================= 水边小花 ================= -->
+    <g class="cat-flowers">
+        <g stroke="#7ca695" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M512,374 C 509,354 511,338 515,324"/>
+            <path d="M540,390 C 538,372 539,356 542,344"/>
+        </g>
+        <g fill="#f0a563">
+            <g class="flower">
+                <circle cx="515" cy="316" r="7.5"/>
+                <circle cx="505" cy="322" r="6.5"/>
+                <circle cx="525" cy="322" r="6.5"/>
+                <circle cx="509" cy="308" r="6"/>
+                <circle cx="521" cy="308" r="6"/>
+            </g>
+            <g class="flower">
+                <circle cx="542" cy="336" r="6.5"/>
+                <circle cx="533" cy="342" r="5.5"/>
+                <circle cx="551" cy="342" r="5.5"/>
+                <circle cx="537" cy="329" r="5"/>
+                <circle cx="547" cy="329" r="5"/>
+            </g>
+        </g>
+        <g fill="#df8244">
+            <circle cx="515" cy="318" r="3.2"/>
+            <circle cx="542" cy="338" r="2.8"/>
+        </g>
+        <g fill="#8fb49f" opacity="0.9">
+            <ellipse cx="502" cy="360" rx="10" ry="4.4" transform="rotate(-26 502 360)"/>
+            <ellipse cx="552" cy="378" rx="9" ry="4" transform="rotate(16 552 378)"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+        <linearGradient id="waveA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eaf5fd" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#d5e9f8" stop-opacity="0.45"/>
+        </linearGradient>
+        <linearGradient id="waveB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cde4f6" stop-opacity="0.85"/>
+            <stop offset="1" stop-color="#c1ddef" stop-opacity="0.65"/>
+        </linearGradient>
+    </defs>
+    <path class="wave wave-back"
+          d="M0,152 C 220,104 386,196 720,164 C 1030,134 1226,74 1440,124 L1440,240 L0,240 Z"
+          fill="url(#waveA)"/>
+    <path class="wave wave-front"
+          d="M0,196 C 190,164 430,236 764,202 C 1074,170 1268,138 1440,176 L1440,240 L0,240 Z"
+          fill="url(#waveB)"/>
+</svg>

@@ -1,0 +1,112 @@
+<svg class="art art-cat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-label="趴在波纹上睡觉的伴学喵">
+    <defs>
+        <linearGradient id="catBody" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.62" stop-color="#f4fafe"/>
+            <stop offset="1" stop-color="#dcebf7"/>
+        </linearGradient>
+        <linearGradient id="catFur" x1="0" y1="0" x2="1" y2="0.6">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.55" stop-color="#f0f8fd"/>
+            <stop offset="1" stop-color="#b7d5e9"/>
+        </linearGradient>
+        <linearGradient id="catPaw" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#e8f2fa"/>
+        </linearGradient>
+        <radialGradient id="catShadow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#7fa3bb" stop-opacity="0.34"/>
+            <stop offset="0.7" stop-color="#7fa3bb" stop-opacity="0.1"/>
+            <stop offset="1" stop-color="#7fa3bb" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="catSoft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="5"/>
+        </filter>
+        <filter id="catSoftLight" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.5"/>
+        </filter>
+    </defs>
+
+    <!-- 水面涟漪 -->
+    <g class="cat-ripples" fill="none" stroke="#9ec8df" stroke-width="1.6">
+        <ellipse class="rip rip-outer" cx="184" cy="214" rx="152" ry="13" opacity="0.32"/>
+        <ellipse class="rip rip-mid" cx="184" cy="214" rx="114" ry="10" opacity="0.24"/>
+        <ellipse class="rip rip-inner" cx="184" cy="214" rx="76" ry="7" opacity="0.18"/>
+    </g>
+
+    <!-- 落影 -->
+    <ellipse cx="186" cy="210" rx="122" ry="18" fill="url(#catShadow)"/>
+
+    <!-- 尾巴 -->
+    <path class="cat-tail"
+          d="M 248,192 C 288,196 306,170 296,148 C 289,133 268,133 264,146"
+          fill="none" stroke="url(#catFur)" stroke-width="15" stroke-linecap="round"/>
+
+    <!-- 身体 -->
+    <path class="cat-body"
+          d="M 114,192 C 96,170 100,136 132,120 C 148,112 176,106 206,108 C 238,110 260,124 268,142 C 278,164 262,186 232,192 L 136,199 C 124,199 117,196 114,192 Z"
+          fill="url(#catBody)"/>
+
+    <!-- 背部水彩斑 -->
+    <ellipse cx="210" cy="136" rx="56" ry="23" fill="#a8d2e8" opacity="0.4" filter="url(#catSoft)"/>
+    <ellipse cx="170" cy="122" rx="30" ry="15" fill="#c3e0f1" opacity="0.42" filter="url(#catSoft)"/>
+
+    <!-- 背部高光 -->
+    <path d="M 138,124 C 180,106 226,108 258,128" fill="none"
+          stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.55" filter="url(#catSoftLight)"/>
+
+    <!-- 头与身体的交界阴影 -->
+    <path d="M 150,112 C 156,136 152,166 140,186" fill="none"
+          stroke="#c6dded" stroke-width="7" stroke-linecap="round" opacity="0.5" filter="url(#catSoftLight)"/>
+
+    <!-- 前爪 -->
+    <ellipse cx="100" cy="196" rx="22" ry="10.5" fill="url(#catPaw)"/>
+    <ellipse cx="148" cy="198" rx="24" ry="10.5" fill="url(#catPaw)"/>
+    <g fill="none" stroke="#c2d9e8" stroke-width="1.4" stroke-linecap="round" opacity="0.7">
+        <path d="M 94,196 C 93,191 93,191 92,189"/>
+        <path d="M 101,198 C 101,193 101,193 100,191"/>
+        <path d="M 143,198 C 142,193 142,193 141,191"/>
+        <path d="M 151,200 C 151,195 151,195 150,193"/>
+    </g>
+
+    <!-- 头 -->
+    <g class="cat-head">
+        <!-- 耳朵 -->
+        <path d="M 86,112 C 79,93 77,79 76,70 C 90,79 103,87 115,93 Z" fill="url(#catFur)"/>
+        <path d="M 140,92 C 152,85 165,77 174,70 C 172,84 167,100 161,113 Z" fill="url(#catFur)"/>
+        <path d="M 89,106 C 85,94 84,86 83,80 C 92,86 100,91 108,96 Z" fill="#f2c3b0" opacity="0.55"/>
+        <path d="M 146,94 C 154,89 161,84 168,80 C 167,90 164,100 161,108 Z" fill="#f2c3b0" opacity="0.55"/>
+
+        <!-- 头型 -->
+        <path d="M 74,150 C 70,118 92,98 120,98 C 148,98 166,118 164,148 C 162,173 144,187 120,187 C 94,187 76,174 74,150 Z"
+              fill="url(#catBody)"/>
+
+        <!-- 脸颊的淡蓝晕染 -->
+        <ellipse cx="150" cy="124" rx="24" ry="16" fill="#b3d7ea" opacity="0.3" filter="url(#catSoft)"/>
+
+        <!-- 闭着的眼睛 -->
+        <path class="cat-eye" d="M 96,152 C 102,144 112,144 118,152" fill="none"
+              stroke="#54727f" stroke-width="3.2" stroke-linecap="round"/>
+        <path class="cat-eye" d="M 140,150 C 146,142 156,142 162,150" fill="none"
+              stroke="#54727f" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- 腮红 -->
+        <ellipse cx="92" cy="170" rx="11" ry="8" fill="#f6c3b1" opacity="0.5" filter="url(#catSoftLight)"/>
+        <ellipse cx="166" cy="167" rx="11" ry="8" fill="#f6c3b1" opacity="0.5" filter="url(#catSoftLight)"/>
+
+        <!-- 鼻子与嘴 -->
+        <path d="M 122,164 C 126,161 132,161 136,164 C 134,169 130,171 129,171 C 128,171 124,169 122,164 Z" fill="#eaa48c"/>
+        <path d="M 129,171 C 125,177 120,178 116,175" fill="none" stroke="#54727f" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+        <path d="M 129,171 C 133,177 138,178 142,175" fill="none" stroke="#54727f" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+
+        <!-- 胡须 -->
+        <g stroke="#a6c2d3" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+            <path d="M 72,156 C 60,152 50,150 44,150"/>
+            <path d="M 72,164 C 58,164 48,166 42,168"/>
+            <path d="M 74,172 C 62,176 54,180 48,184"/>
+            <path d="M 176,154 C 188,150 198,148 204,147"/>
+            <path d="M 176,162 C 190,162 200,164 206,166"/>
+            <path d="M 174,170 C 186,174 194,178 200,182"/>
+        </g>
+    </g>
+</svg>

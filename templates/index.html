@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}课堂 · 伴学喵{% endblock %}
+{% block body_class %}page-chat{% endblock %}
+
+{% block content %}
+<main class="classroom" data-conversation-id="{{ conversation.id }}">
+
+    <aside class="panel side-card">
+        <div class="side-head">
+            <div class="cat-face">{% include "partials/cat_face.svg" %}</div>
+            <div>
+                <p class="side-name">{{ profile.name }}</p>
+                <p class="side-meta">伴学喵 · 你的英语同桌</p>
+            </div>
+        </div>
+
+        <div class="badges">
+            <span class="badge">{{ profile.grade }}</span>
+            <span class="badge badge-soft">{{ profile.english_level }}</span>
+        </div>
+
+        <div class="side-section">
+            <p class="side-label">航程记录</p>
+            <div class="stat-grid">
+                <div class="stat">
+                    <strong>{{ stats.total_turns }}</strong>
+                    <span>次问答</span>
+                </div>
+                <div class="stat">
+                    <strong>{{ stats.active_days }}</strong>
+                    <span>天学习</span>
+                </div>
+                <div class="stat">
+                    <strong>{{ stats.last_7_days }}</strong>
+                    <span>近七日</span>
+                </div>
+            </div>
+
+            {% if stats.by_mode %}
+            <div class="mode-bars">
+                {% for item in stats.by_mode[:4] %}
+                <div class="mode-bar">
+                    <span>{{ item.mode }}</span>
+                    <span class="mode-bar-value">{{ item.turns }} 次</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="side-section">
+            <details class="profile-edit">
+                <summary>调整我的档案</summary>
+                <form method="POST" action="{{ url_for('pages.update_profile') }}">
+                    <label class="field field-tight">
+                        <span>姓名</span>
+                        <input type="text" name="name" value="{{ profile.name }}" maxlength="20">
+                    </label>
+                    <label class="field field-tight">
+                        <span>年级</span>
+                        <select name="grade">
+                            {% for grade in grade_options %}
+                            <option value="{{ grade }}" {% if profile.grade == grade %}selected{% endif %}>
+                                {{ grade }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="field field-tight">
+                        <span>英语水平</span>
+                        <select name="english_level">
+                            {% for level in level_options %}
+                            <option value="{{ level }}" {% if profile.english_level == level %}selected{% endif %}>
+                                {{ level }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit" class="btn btn-soft btn-block">保存</button>
+                </form>
+            </details>
+        </div>
+
+        <div class="side-water">
+            <span class="side-water-label">学海无涯</span>
+            <div class="side-boat boat-float">{% include "partials/boat_scene.svg" %}</div>
+        </div>
+
+        <a class="side-link" href="{{ url_for('pages.history') }}">
+            看看划过的水痕 <span>→</span>
+        </a>
+    </aside>
+
+    <section class="panel chat-panel">
+        <header class="chat-header">
+            <div>
+                <p class="side-label">当前对话</p>
+                <h1 class="chat-title" id="chat-title">{{ conversation.title }}</h1>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clear-btn">清空对话</button>
+        </header>
+
+        <div class="message-list" id="message-list">
+            {% if messages %}
+                {% for m in messages %}
+                <div class="msg msg-{{ m.role }}">
+                    <div class="msg-avatar">{{ '我' if m.role == 'user' else '喵' }}</div>
+                    <div class="msg-body">
+                        <div class="msg-bubble">{{ m.content }}</div>
+                        <div class="msg-time">{{ m.time_text }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state" id="empty-state">
+                    <img class="empty-cat" src="{{ url_for('static', filename='img/cat_asking.png') }}" alt="" aria-hidden="true">
+                    <p class="empty-title">喵，今天想先聊哪一句？</p>
+                    <p class="empty-sub">
+                        单词的意思、句子怎么读、语法怎么用，都可以慢慢问。
+                        上了船，我们就一点点往前划。
+                    </p>
+                    <div class="quick-prompts">
+                        <button type="button" class="chip" data-prompt="老师，apple 是什么意思？请给我一个简单的例句。">
+                            apple 是什么意思
+                        </button>
+                        <button type="button" class="chip" data-prompt="什么是一般现在时？请用三年级能听懂的话讲一下。">
+                            什么是一般现在时
+                        </button>
+                        <button type="button" class="chip" data-prompt="老师，给我出 5 道三年级英语单词选择题。">
+                            出 5 道练习题
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <form class="composer" id="chat-form" autocomplete="off">
+            <div class="mode-row" id="mode-row">
+                {% for mode in modes %}
+                <button type="button"
+                        class="mode-chip {% if loop.first %}is-active{% endif %}"
+                        data-mode="{{ mode }}">{{ mode }}</button>
+                {% endfor %}
+            </div>
+
+            <div class="input-row">
+                <textarea id="question" name="question" rows="2" maxlength="1000"
+                          placeholder="写下你的问题，Enter 发送，Shift + Enter 换行"
+                          required></textarea>
+                <button type="submit" class="btn btn-primary" id="send-btn">发送</button>
+            </div>
+
+            <p class="composer-hint">
+                回答会自动收进学习记录 · 当前模式：<span id="current-mode">综合问答</span>
+            </p>
+        </form>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}登录 · 伴学喵{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block header %}
+<header class="topbar topbar-slim">
+    <a class="brand" href="{{ url_for('auth.login') }}">
+        <span class="brand-mark">{% include "partials/cat_face.svg" %}</span>
+        <span class="brand-text">
+            <span class="brand-title">伴学喵</span>
+            <span class="brand-sub">学海泛舟 · 小学英语</span>
+        </span>
+    </a>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+
+    <section class="auth-aside">
+        <p class="eyebrow">Ban Xue Miao</p>
+        <h1 class="auth-title">
+            让每一次提问，<br>
+            都像在<em>学海</em>上<br>
+            轻轻划一桨
+        </h1>
+        <p class="auth-desc">
+            伴学喵会记得你上几年级、学到哪里。今天想问的单词、句子，
+            都可以慢慢说给它听。
+        </p>
+        <ul class="auth-points">
+            <li>单词、语法、情景对话与作业辅导</li>
+            <li>多轮对话，不用重复解释上一句</li>
+            <li>学习记录留在数据库里，换设备也还在</li>
+        </ul>
+        <div class="auth-art boat-float">{% include "partials/boat_scene.svg" %}</div>
+    </section>
+
+    <section class="auth-card">
+        <h2>登录</h2>
+        <p class="muted">用手机号与密码继续今天的课</p>
+
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <input type="hidden" name="next" value="{{ next_url }}">
+
+            <label class="field">
+                <span>手机号码</span>
+                <input type="text" name="phone" value="{{ phone }}" maxlength="11"
+                       placeholder="请输入 11 位手机号" autocomplete="username" required>
+            </label>
+
+            <label class="field">
+                <span>密码</span>
+                <input type="password" name="password" minlength="8"
+                       placeholder="请输入密码" autocomplete="current-password" required>
+            </label>
+
+            <label class="check">
+                <input type="checkbox" name="remember">
+                <span>记住我（关掉浏览器也保持登录 7 天）</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block">登 录</button>
+
+            <p class="form-note">
+                勾选「记住我」后，直接关闭浏览器再打开，不用重新登录；
+                点「退出登录」会主动清除登录状态，需要重新输入密码。
+            </p>
+        </form>
+
+        <p class="auth-switch">
+            还没有账号？<a href="{{ url_for('auth.register') }}">先认识一下</a>
+        </p>
+    </section>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

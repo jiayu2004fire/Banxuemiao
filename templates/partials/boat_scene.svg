@@ -1,0 +1,63 @@
+<svg class="art art-boat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" role="img" aria-label="学海上的一叶小舟">
+    <defs>
+        <linearGradient id="boatHull" x1="0" y1="0" x2="0.1" y2="1">
+            <stop offset="0" stop-color="#fdfaf3"/>
+            <stop offset="1" stop-color="#d9e8f3"/>
+        </linearGradient>
+        <linearGradient id="boatSail" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#ddedf9"/>
+        </linearGradient>
+        <linearGradient id="boatSailBack" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6fcff"/>
+            <stop offset="1" stop-color="#cbe3f4"/>
+        </linearGradient>
+        <filter id="boatGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4"/>
+        </filter>
+        <filter id="boatBlur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.4"/>
+        </filter>
+    </defs>
+
+    <!-- 水面波纹 -->
+    <g class="boat-ripples" fill="none" stroke="#9ec8df" stroke-width="1.4">
+        <ellipse class="rip rip-outer" cx="140" cy="138" rx="88" ry="9" opacity="0.26"/>
+        <ellipse class="rip rip-mid" cx="140" cy="140" rx="58" ry="6" opacity="0.2"/>
+    </g>
+
+    <!-- 倒影 -->
+    <ellipse cx="140" cy="148" rx="58" ry="6" fill="#a8cde3" opacity="0.32" filter="url(#boatBlur)"/>
+
+    <!-- 船身 -->
+    <g class="boat-hull">
+        <path d="M 36,96 C 58,120 100,130 142,127 C 178,124 206,108 230,86 C 222,112 194,136 150,140 C 104,144 62,120 36,96 Z"
+              fill="url(#boatHull)"/>
+        <path d="M 42,98 C 66,118 106,126 144,123 C 178,120 204,104 226,88"
+              fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+        <path d="M 50,106 C 74,124 108,132 140,129" fill="none" stroke="#b9d3e4" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- 船尾小灯 -->
+    <circle cx="58" cy="88" r="10" fill="#ffd9a8" opacity="0.42" filter="url(#boatGlow)"/>
+    <circle cx="58" cy="88" r="4.6" fill="#ffe3bb"/>
+
+    <!-- 桅杆 -->
+    <path d="M 126,96 L 126,14" stroke="#93aebf" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- 帆 -->
+    <path class="boat-sail" d="M 130,18 C 172,32 194,58 196,92 L 130,96 Z" fill="url(#boatSail)"/>
+    <path class="boat-sail sail-back" d="M 122,26 C 106,46 96,70 94,94 L 122,96 Z" fill="url(#boatSailBack)" opacity="0.95"/>
+
+    <!-- 帆上的小爪印 -->
+    <g class="boat-paw" fill="#8fbcd6" opacity="0.7">
+        <ellipse cx="170" cy="72" rx="5.6" ry="4.4"/>
+        <circle cx="162" cy="63" r="2.3"/>
+        <circle cx="173" cy="60.5" r="2.3"/>
+        <circle cx="173" cy="60.5" r="2.3"/>
+        <circle cx="178" cy="63" r="2.3"/>
+    </g>
+
+    <!-- 小旗 -->
+    <path class="boat-flag" d="M 126,14 C 136,7 145,9 147,16 C 140,18 132,22 126,25 Z" fill="#eaa48c"/>
+</svg>

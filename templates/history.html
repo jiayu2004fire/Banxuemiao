@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}学习记录 · 伴学喵{% endblock %}
+{% block body_class %}page-history{% endblock %}
+
+{% block cat_art %}
+<img class="cat-hero" src="{{ url_for('static', filename='img/cat_notebook.png') }}"
+     alt="" aria-hidden="true">
+{% endblock %}
+
+{% block content %}
+<main class="record-page">
+
+    <header class="record-header">
+        <div>
+            <p class="eyebrow">Learning Journal</p>
+            <h1>划过的水痕</h1>
+            <p class="muted">
+                共 {{ total }} 次问答
+                {% if stats and stats.last_at %}· 最近一次在 {{ stats.last_at }}{% endif %}
+            </p>
+        </div>
+
+        <div class="record-boat boat-float">
+            {% include "partials/boat_scene.svg" %}
+        </div>
+    </header>
+
+    {% if records %}
+    <ol class="record-list">
+        {% for item in records %}
+        <li class="record-card">
+            <div class="record-meta">
+                <time>{{ item.created_at }}</time>
+                <span class="tag">{{ item.learning_mode or '综合问答' }}</span>
+                <span class="record-type">{{ item.question_type_text }}</span>
+            </div>
+            <p class="record-question"><span>问</span>{{ item.question }}</p>
+            <p class="record-answer">{{ item.answer }}</p>
+        </li>
+        {% endfor %}
+    </ol>
+
+    <nav class="pager" aria-label="分页">
+        {% if page > 1 %}
+        <a class="pager-btn" href="{{ url_for('pages.history', page=page-1, page_size=page_size) }}">上一页</a>
+        {% else %}
+        <span class="pager-btn is-disabled">上一页</span>
+        {% endif %}
+
+        <span class="pager-info">第 {{ page }} / {{ total_pages }} 页</span>
+
+        {% if page < total_pages %}
+        <a class="pager-btn" href="{{ url_for('pages.history', page=page+1, page_size=page_size) }}">下一页</a>
+        {% else %}
+        <span class="pager-btn is-disabled">下一页</span>
+        {% endif %}
+    </nav>
+    {% else %}
+    <div class="empty-card">
+        <p class="empty-title">水面还很安静</p>
+        <p class="muted">去课堂问老师第一个问题，这里就会留下第一道水痕。</p>
+        <a class="btn btn-primary" href="{{ url_for('pages.index') }}">去上课</a>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}
