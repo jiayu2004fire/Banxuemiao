@@ -439,3 +439,51 @@ Workbench 执行 `SELECT * FROM messages ORDER BY id DESC;`，或运行第六节
 ### 11.6 想改风格时
 
 只改 `static/style.css` 顶部的 `:root` 变量即可换肤：`--sky-1..4` 控制背景，`--blue` 控制主色，`--warm` 控制点缀，`--r-*` 控制圆角。插画在 `templates/partials/*.svg`，可直接替换。
+
+---
+
+## 十二、分享给别人用：GitHub + 云端
+
+### 12.1  GitHub 备份（代码，不含密钥）
+
+仓库已初始化并提交了全部代码。`.env` 被 `.gitignore` 排除，密钥不会上传。推送方法：
+
+```bash
+# 1) 在 github.com 新建一个空仓库（Public/Private 均可，不要勾 README/.gitignore）
+# 2) 把 <你的仓库地址> 换成实际地址
+git remote add origin <你的仓库地址>
+git branch -M main
+git push -u origin main
+```
+
+推送时若弹窗，填 GitHub 用户名 + **Personal Access Token**（不是登录密码）。
+
+> 注意：GitHub 只存代码，别人 clone 回去还要自己装 Python/MySQL。想让别人**直接用手机打开**，用下面的云端链接。
+
+### 12.2  云端分享链接（手机可直接打开）
+
+**分享链接**：https://english-tutor-cat.app.workbuddy.host/?sharecode=GJP7R7KAR3
+
+- 把这个完整链接（含 `?sharecode=...`）发到微信/QQ，对方用手机浏览器打开即用，无需安装。
+- 演示账号：`13800138000 / demo1234`，也可以自己注册。
+- **链接不要漏掉 `sharecode` 参数**，否则会提示"链接不完整"。
+- 在「设置—数据管理—应用」里可以下线/重新发布。重新发布会换新的 sharecode，旧的失效。
+
+### 12.3  双模式数据库是怎么做到的
+
+同一份代码，两种运行方式，自动判断：
+
+| 环境 | DB_DRIVER | 数据落点 | 判断依据 |
+| --- | --- | --- | --- |
+| 本机开发 | `mysql` | 本地 MySQL `english_agent` | 默认 |
+| 云端发布 | `sqlite` | 沙箱内 `data/english_agent.db` | 检测到 `PORT` 环境变量自动切换 |
+
+差异全部收在 `database/db.py` 适配层：`%s → ?`、`NOW() → CURRENT_TIMESTAMP`、`DATE_SUB`、`DATE()`、SQLite 时间文本转 `datetime`。业务 SQL 不用改。
+
+也可以用环境变量强制指定：`DB_DRIVER=sqlite python app.py`（本地也能跑 SQLite 版做验证）。
+
+### 12.4  云端版的限制（给使用者说明）
+
+- 云端沙箱只有单个 HTTP 端口 + 一个 SQLite 文件，**没有常驻 MySQL**；每次重新发布会重置沙箱，线上数据会清空。
+- 线上数据做持久化需要换真正的云数据库（Supabase 等），那就不是当前这套免费沙箱了。
+- 演示账号的密码是公开的，别在线上存真实敏感内容。
