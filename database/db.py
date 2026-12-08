@@ -16,6 +16,7 @@ import os
 import re
 import sqlite3
 from contextlib import contextmanager
+from datetime import datetime
 
 from config import Config
 
@@ -111,6 +112,13 @@ class _Cursor:
             return self._raw.execute(sql, params)
         return self._raw.execute(sql)
 
+    def fetchone(self):
+        row = self._raw.fetchone()
+        return _to_dict(row) if row is not None else None
+
+    def fetchall(self):
+        return [_to_dict(row) for row in self._raw.fetchall()]
+
     def __getattr__(self, name):
         return getattr(self._raw, name)
 
@@ -147,17 +155,41 @@ def _run(cursor, sql, params=None):
     return cursor.execute(sql)
 
 
+# SQLite 把 DATETIME 存成文本，而 MySQL 驱动会返回 datetime 对象。
+# 为让业务层两种模式行为一致，这里统一把时间列还原成 datetime。
+_DATETIME_COLUMNS = {
+    "created_at", "updated_at", "last_login_at", "first_at", "last_at",
+}
+
+
+def _to_dict(row):
+    """行 → dict，并把 SQLite 的时间文本转成 datetime。"""
+
+    data = dict(row)
+    if IS_SQLITE:
+        for key in _DATETIME_COLUMNS:
+            value = data.get(key)
+            if isinstance(value, str) and value:
+                for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+                    try:
+                        data[key] = datetime.strptime(value, fmt)
+                        break
+                    except ValueError:
+                        continue
+    return data
+
+
 def fetch_one(sql, params=None):
     with get_cursor() as cursor:
         _run(cursor, sql, params)
         row = cursor.fetchone()
-        return dict(row) if row is not None else None
+        return _to_dict(row) if row is not None else None
 
 
 def fetch_all(sql, params=None):
     with get_cursor() as cursor:
         _run(cursor, sql, params)
-        return [dict(row) for row in cursor.fetchall()]
+        return [_to_dict(row) for row in cursor.fetchall()]
 
 
 def execute(sql, params=None):
