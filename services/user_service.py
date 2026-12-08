@@ -5,10 +5,9 @@
 
 import logging
 
-import pymysql
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from database.db import fetch_one, get_cursor
+from database.db import INTEGRITY_ERROR, fetch_one, get_cursor
 from utils.validators import normalize_grade, normalize_level
 
 logger = logging.getLogger(__name__)
@@ -48,7 +47,7 @@ def create_user(phone, password, nickname=None, grade="三年级", english_level
                 (user_id, display_name, grade, english_level),
             )
 
-    except pymysql.err.IntegrityError as exc:
+    except INTEGRITY_ERROR as exc:
         logger.warning("重复注册拦截：%s", exc)
         raise UserServiceError("该手机号码已经注册，请直接登录") from exc
 

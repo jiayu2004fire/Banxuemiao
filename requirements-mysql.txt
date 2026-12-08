@@ -1,0 +1,4 @@
+# 本机开发使用 MySQL 时额外安装：
+#   pip install -r requirements-mysql.txt
+# 云端发布使用 SQLite（DB_DRIVER=sqlite），不需要这个文件。
+PyMySQL>=1.1

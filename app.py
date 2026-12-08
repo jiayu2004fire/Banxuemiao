@@ -97,8 +97,10 @@ app = create_app()
 
 if __name__ == "__main__":
 
-    host = getenv("FLASK_HOST", "127.0.0.1")
-    port = int(getenv("FLASK_PORT", 5000))
-    debug = getenv("FLASK_DEBUG", "true").lower() in ("1", "true", "yes")
+    # 云端发布平台会注入 PORT 且要求绑定 0.0.0.0；本机默认 127.0.0.1 更安全
+    host = getenv("FLASK_HOST", "0.0.0.0" if getenv("PORT") else "127.0.0.1")
+    port = int(getenv("PORT") or getenv("FLASK_PORT") or 5000)
+    # 对外暴露时 debug 必须关闭（Werkzeug 调试器可远程执行代码）
+    debug = getenv("FLASK_DEBUG", "false").lower() in ("1", "true", "yes")
 
     app.run(host=host, port=port, debug=debug)

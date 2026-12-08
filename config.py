@@ -27,6 +27,17 @@ class Config:
     SESSION_COOKIE_SAMESITE = "Lax"
     MAX_CONTENT_LENGTH = 256 * 1024
 
+    # ---------- 数据库双模式 ----------
+    # 本机开发默认 MySQL；云端发布平台不提供 MySQL，自动切 SQLite。
+    # 可用 DB_DRIVER=mysql|sqlite 显式覆盖。
+    DB_DRIVER = (
+        os.getenv("DB_DRIVER")
+        or ("sqlite" if os.getenv("PORT") else "mysql")
+    ).strip().lower()
+    SQLITE_PATH = os.getenv(
+        "SQLITE_PATH", os.path.join(BASE_DIR, "data", "english_agent.db")
+    )
+
     # ---------- MySQL ----------
     MYSQL_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
     MYSQL_PORT = int(os.getenv("MYSQL_PORT", 3306))
